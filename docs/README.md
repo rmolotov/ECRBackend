@@ -139,3 +139,29 @@ Smoke test via gateway:
 ```bash
     dotnet ef migrations add MigrationName -s ../RemoteConfig.Api/
 ```
+# AI-workflow
+How work is split between AI agents (Claude Code) and the maintainer.
+
+### Branches
+* Git flow naming: `feature/<name>` for features, `fix/<name>` for fixes.
+* All merge requests target `develop`. `main` is used for release builds only.
+* An independent task branches off `develop`. A task that depends on another one branches off that task's branch.
+* No merges between task branches — only rebase, so every branch can be reviewed against its own base.
+
+### Steps
+1. **Branch.** Each task gets its own branch named by git flow (`feature/…`, `fix/…`).
+2. **Agents work locally.** AI agents work inside the sandbox, each in its own git worktree and branch. They commit locally **without signing** (`git -c commit.gpgsign=false commit`) and never push. Agents have no access to `~/.ssh` and must not work around it (e.g. by running git outside the sandbox).
+3. **Review.** The maintainer reviews each branch as a whole in a git client by comparing it with its base (`develop...feature/x`, or the parent branch for a dependent task). Fixes are made by the maintainer directly or requested from the main Claude session.
+4. **Squash.** After approval the main session squashes the branch into a single commit authored by the maintainer (unsigned) and gives the command to sign it, e.g.:
+   ``` bash
+       git commit --amend --no-edit -S && git push -u origin feature/x
+   ```
+5. **Rebase dependants.** The main session rebases dependent branches onto the updated base (`git rebase --onto`).
+6. **Merge.** The maintainer merges the branch into `develop` (merge request).
+7. **Cleanup.** On the maintainer's request the main session removes the merged local branches and worktrees.
+
+### Rules for agents
+* Commit messages: plain text, no `Co-Authored-By` or other attribution trailers.
+* Docker: read-only. Do not start, restart or rebuild containers unless explicitly asked.
+* Do not apply migrations to shared databases.
+* Code comments: no `/// <summary>` or comments on obvious code; short `//` comments only for complex or non-obvious behaviour.
