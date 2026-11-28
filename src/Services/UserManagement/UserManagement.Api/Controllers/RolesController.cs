@@ -12,18 +12,18 @@ namespace UserManagement.Api.Controllers;
 [ApiVersion("1")]
 [Route("api/[controller]")]
 [Authorize(AuthenticationSchemes = "Bearer")]
-public class RolesController(RoleManager<IdentityRole> roleManager) : ControllerBase
+public class RolesController(RoleManager<IdentityRole<Guid>> roleManager) : ControllerBase
 {
     [Authorize(Policy = AuthorizationPolicies.ApiScopePolicy)]
     [HttpGet]
-    public async Task<IdentityRole?> Get(string roleName)
+    public async Task<IdentityRole<Guid>?> Get(string roleName)
     {
         return await roleManager.FindByNameAsync(roleName);
     }
 
     [Authorize(Policy = AuthorizationPolicies.ApiScopePolicy)]
     [HttpGet("all")]
-    public IEnumerable<IdentityRole> GetAll()
+    public IEnumerable<IdentityRole<Guid>> GetAll()
     {
         return roleManager.Roles.AsEnumerable();
     }
@@ -32,7 +32,7 @@ public class RolesController(RoleManager<IdentityRole> roleManager) : Controller
     [HttpPost]
     public async Task<IdentityResult> Add([FromBody] string roleName)
     {
-        return await roleManager.CreateAsync(new IdentityRole(roleName));
+        return await roleManager.CreateAsync(new IdentityRole<Guid>(roleName));
     }
     
     [Authorize(Policy = AuthorizationPolicies.ApiScopePolicy)]
@@ -41,7 +41,7 @@ public class RolesController(RoleManager<IdentityRole> roleManager) : Controller
     {
         var targetRole = await roleManager.FindByNameAsync(command.currentRoleName);
 
-        if (targetRole == null)
+        if (targetRole is null)
             return IdentityResult.Failed(
                 new IdentityError
                 {
@@ -59,7 +59,7 @@ public class RolesController(RoleManager<IdentityRole> roleManager) : Controller
     {
         var targetRole = await roleManager.FindByNameAsync(roleName);
 
-        if (targetRole == null)
+        if (targetRole is null)
             return IdentityResult.Failed(
                 new IdentityError
                 {

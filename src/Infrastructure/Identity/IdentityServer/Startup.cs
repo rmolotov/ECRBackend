@@ -2,6 +2,7 @@
 // Licensed under the Apache License, Version 2.0. See LICENSE in the project root for license information.
 
 
+using System;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -24,7 +25,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
-using UserManagement.Core.Entities;
+using UserManagement.Persistence.Identity;
 using UserManagement.Persistence.Database;
 
 namespace Identity
@@ -48,17 +49,13 @@ namespace Identity
                 .Get<IdentityServerConfiguration>();
             services.Configure<IdentityServerConfiguration>(Configuration.GetSection(IdentityServerConfiguration.WellKnownName));
             
-            services.AddControllersWithViews();
-            
             var migrationsAssembly = typeof(Startup).GetTypeInfo().Assembly.GetName().Name;
 
-            services.AddDbContext<UsersDbContext>(options =>
+            services.AddDbContext<UserManagementContext>(options =>
                 options.UseNpgsql(Configuration.GetConnectionString("UsersConnection")));
 
-            services.AddDatabaseDeveloperPageExceptionFilter();
-
-            services.AddIdentity<ApplicationUser, IdentityRole>()
-                .AddEntityFrameworkStores<UsersDbContext>()
+            services.AddIdentity<ApplicationUser, IdentityRole<Guid>>()
+                .AddEntityFrameworkStores<UserManagementContext>()
                 .AddDefaultTokenProviders();
 
             services
@@ -122,18 +119,9 @@ namespace Identity
             {
                 Log.Information("is development");
                 app.UseDeveloperExceptionPage();
-                app.UseMigrationsEndPoint();
             }
 
-            app.UseStaticFiles();
-
-            app.UseRouting();
             app.UseIdentityServer();
-            app.UseAuthorization();
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapDefaultControllerRoute();
-            });
         }
         
         private void InitializeDatabase(IApplicationBuilder app)

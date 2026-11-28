@@ -1,11 +1,14 @@
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Logging;
 using Serilog;
 using Shared.Api.Authentication;
 using Shared.Api.Endpoints;
-using UserManagement.Core.Entities;
+using Shared.Api.Services.CurrentUserService;
+using UserManagement.Api.ExceptionHandling;
+using UserManagement.Application.DI;
 using UserManagement.Persistence.Database;
+using UserManagement.Persistence.DI;
+using UserManagement.Persistence.Identity;
 
 using static Shared.Api.Constants.Authentication;
 
@@ -18,14 +21,12 @@ try
     var builder = WebApplication.CreateBuilder(args);
 
     builder.Services
-        .AddDbContext<UsersDbContext>(optionsBuilder =>
-        {
-            optionsBuilder.UseNpgsql(builder.Configuration.GetConnectionString("UsersConnection"));
-        });
+        .AddApplication()
+        .AddPersistence(builder.Configuration);
 
     builder.Services
-        .AddIdentity<ApplicationUser, IdentityRole>()
-        .AddEntityFrameworkStores<UsersDbContext>()
+        .AddIdentity<ApplicationUser, IdentityRole<Guid>>()
+        .AddEntityFrameworkStores<UserManagementContext>()
         .AddDefaultTokenProviders();
 
 // Auth
@@ -50,16 +51,21 @@ try
         .AddSwaggerGen()
         .AddControllers();
 
+    builder.Services
+        .AddHttpContextAccessor()
+        .AddScoped<ICurrentUserService, CurrentUserService>();
+
+    builder.Services
+        .AddProblemDetails()
+        .AddExceptionHandler<ApplicationExceptionHandler>();
+
     builder.Services.AddHealthChecks();
 
     var app = builder.Build();
 
-    using (var scope = app.Services.CreateScope())
-    {
-        var context = scope.ServiceProvider.GetRequiredService<UsersDbContext>();
-        if (context.Database.GetPendingMigrations().Any())
-            context.Database.Migrate();
-    }
+    app.Services.ApplyMigrations();
+
+    app.UseExceptionHandler();
 
     if (app.Environment.IsDevelopment())
     {

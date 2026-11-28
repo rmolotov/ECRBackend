@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using UserManagement.Core.Entities;
+using UserManagement.Core.Entities.Profiles;
+using UserManagement.Persistence.Identity;
 
 namespace UserManagement.Persistence.EntityTypeConfigurations;
 
@@ -9,11 +10,9 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
     public void Configure(EntityTypeBuilder<ApplicationUser> builder)
     {
         builder
-            .Property(user => user.NickName)
-            .IsRequired()
-            .HasMaxLength(16);
-        builder
-            .Property(user => user.Level)
-            .HasDefaultValue(1);
+            .HasOne<PlayerProfile>()
+            .WithOne()
+            .HasForeignKey<PlayerProfile>(profile => profile.Id)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -11,7 +11,7 @@ using UserManagement.Persistence.Database;
 
 namespace UserManagement.Persistence.Database.Migrations
 {
-    [DbContext(typeof(UsersDbContext))]
+    [DbContext(typeof(UserManagementContext))]
     [Migration("20261115182304_Initial")]
     partial class Initial
     {

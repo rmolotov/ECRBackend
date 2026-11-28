@@ -60,7 +60,7 @@
 
 | Компонент | Роль | Хранилище |
 |---|---|---|
-| **src/Infrastructure/Identity/IdentityServer** | OAuth2/OIDC-сервер на IdentityServer4 и ASP.NET Identity. UI из шаблона QuickStart (MVC, Bootstrap 4, jQuery). Клиенты, скоупы и гранты хранятся в БД через EF. | PostgreSQL: `ECR.IdentityServer`, `ECR.Users` |
+| **src/Infrastructure/Identity/IdentityServer** | OAuth2/OIDC-сервер на IdentityServer4 и ASP.NET Identity. Без UI: токены выдаются только через `/connect/token` (client credentials, password, refresh token). Клиенты, скоупы и гранты хранятся в БД через EF. | PostgreSQL: `ECR.IdentityServer`, `ECR.Users` |
 | **src/Infrastructure/Gateway/OcelotGateway** | API Gateway: маршрутизация и JWT-аутентификация на маршрутах | — |
 | **src/Services/RemoteConfig** | Статичные игровые данные: герои, враги, этапы (Stage), предметы инвентаря. CQRS через MediatR, pipeline-поведения Logging → Validation → Caching. Кэш — цепочка провайдеров Memory → Distributed. | MongoDB через EF Core-провайдер |
 | **src/Services/UserManagement** | CRUD пользователей и ролей поверх `UserManager`/`RoleManager`. Слой Application пустой — только DTO. | PostgreSQL: `ECR.Users` |
@@ -107,7 +107,6 @@
 | Ocelot | 24.0.1 | Gateway | `Ocelot.Provider.Kubernetes` и `Ocelot.Cache.CacheManager` подключены, но закомментированы в коде |
 | Swashbuckle / Asp.Versioning | 9.0.4 / 8.1.0 | RC, UM | — |
 | Serilog (+AspNetCore, Sinks.File) | 4.3 / 9.0 / 7.0 | Identity, RC.Application | В RemoteConfig не сконфигурирован (см. B5) |
-| Frontend (в репозитории) | Bootstrap 4, jQuery 3 | Identity wwwroot | Устаревший UI из QuickStart |
 
 ---
 
