@@ -5,10 +5,10 @@ namespace UserManagement.Persistence.Database;
 
 public sealed class ApplicationTransactionAdapter(IDbContextTransaction transaction) : IApplicationTransaction
 {
-    public Task Commit(CancellationToken cancellationToken = default) =>
+    public Task Commit(CancellationToken cancellationToken) =>
         transaction.CommitAsync(cancellationToken);
 
-    public Task Rollback(CancellationToken cancellationToken = default) =>
+    public Task Rollback(CancellationToken cancellationToken) =>
         transaction.RollbackAsync(cancellationToken);
 
     public ValueTask DisposeAsync() =>

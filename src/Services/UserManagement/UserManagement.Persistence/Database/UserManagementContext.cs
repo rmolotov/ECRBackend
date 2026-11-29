@@ -8,18 +8,15 @@ using UserManagement.Persistence.Identity;
 
 namespace UserManagement.Persistence.Database;
 
-public class UserManagementContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>, IUserManagementContext
+public class UserManagementContext(DbContextOptions<UserManagementContext> options)
+    : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options), IUserManagementContext
 {
-    public UserManagementContext(DbContextOptions<UserManagementContext> options)
-        : base(options)
-    {
-    }
-
     public DbSet<PlayerProfile> PlayerProfiles { get; set; }
 
-    public async Task<IApplicationTransaction> BeginTransaction(CancellationToken cancellationToken = default)
+    public async Task<IApplicationTransaction> BeginTransaction(CancellationToken cancellationToken)
     {
         var transaction = await Database.BeginTransactionAsync(cancellationToken);
+        
         return new ApplicationTransactionAdapter(transaction);
     }
 

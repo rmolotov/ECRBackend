@@ -39,14 +39,16 @@ public class RolesController(RoleManager<IdentityRole<Guid>> roleManager) : Cont
     [HttpPut]
     public async Task<IdentityResult> Update([FromBody] UpdateRoleCommand command)
     {
-        var targetRole = await roleManager.FindByNameAsync(command.currentRoleName);
+        var targetRole = await roleManager.FindByNameAsync(command.CurrentRoleName);
 
         if (targetRole is null)
+        {
             return IdentityResult.Failed(
                 new IdentityError
                 {
-                    Description = $"Role {command.currentRoleName} not found"
+                    Description = $"Role {command.CurrentRoleName} not found"
                 });
+        }
 
         targetRole.Name = command.NewRoleName;
 
@@ -60,12 +62,14 @@ public class RolesController(RoleManager<IdentityRole<Guid>> roleManager) : Cont
         var targetRole = await roleManager.FindByNameAsync(roleName);
 
         if (targetRole is null)
+        {
             return IdentityResult.Failed(
                 new IdentityError
                 {
                     Description = $"Role {roleName} not found"
                 });
-        
+        }
+
         return await roleManager.DeleteAsync(targetRole);
     }
 }

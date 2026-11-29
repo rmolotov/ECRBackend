@@ -3,7 +3,6 @@ using MediatR;
 
 namespace UserManagement.Application.Common.Behaviors;
 
-// IBaseRequest instead of IRequest<TResponse>: void commands (IRequest) are validated too.
 public class ValidatorBehavior<TRequest, TResponse>(IEnumerable<IValidator<TRequest>> validators)
     : IPipelineBehavior<TRequest, TResponse> where TRequest : IBaseRequest
 {

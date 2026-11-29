@@ -76,11 +76,12 @@ Content-Type: application/json
 ### Update User
 PUT {{UserManagement}}/users/
 Content-Type: application/json
-Authorization: Bearer {{token_web}}
+Authorization: Bearer {{token_api}}
 
 {
   "UserName": "{{user_username}}",
-  "NickName": "test user"
+  "NickName": "test user",
+  "email": "rm@ecr.io"
 }
 
 

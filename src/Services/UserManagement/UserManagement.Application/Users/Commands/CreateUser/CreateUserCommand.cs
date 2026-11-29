@@ -2,10 +2,9 @@ namespace UserManagement.Application.Users.Commands.CreateUser;
 
 public record CreateUserCommand
 {
-    public string UserName { get; init; }
-    public string? Email { get; init; }
-    public string Password { get; init; }
+    public required string UserName { get; init; }
+    public required string Password { get; init; }
 
-    // Defaults to a generated "Player..." nickname.
+    public string? Email { get; init; }
     public string? NickName { get; init; }
 }

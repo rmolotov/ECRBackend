@@ -9,11 +9,14 @@ public record PlayerProfileResponse
     public string? AvatarUrl { get; init; }
     public DateTime CreatedAt { get; init; }
 
-    public static PlayerProfileResponse FromEntity(PlayerProfile profile) => new()
+    public static PlayerProfileResponse FromEntity(PlayerProfile profile)
     {
-        Id = profile.Id,
-        NickName = profile.NickName,
-        AvatarUrl = profile.AvatarUrl,
-        CreatedAt = profile.CreatedAt
-    };
+        return new PlayerProfileResponse
+        {
+            Id = profile.Id,
+            NickName = profile.NickName,
+            AvatarUrl = profile.AvatarUrl,
+            CreatedAt = profile.CreatedAt
+        };
+    }
 }

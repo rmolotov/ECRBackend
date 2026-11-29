@@ -2,6 +2,6 @@ namespace UserManagement.Application.Roles.UpdateRole;
 
 public record UpdateRoleCommand
 {
-    public string currentRoleName { get; init; }
-    public string NewRoleName { get; init; }
+    public required string CurrentRoleName { get; init; }
+    public required string NewRoleName { get; init; }
 }

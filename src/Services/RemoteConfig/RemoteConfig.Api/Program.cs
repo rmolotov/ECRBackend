@@ -12,6 +12,8 @@ using Shared.Api.Authentication;
 using Shared.Api.Endpoints;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
+using static Shared.Api.Constants.Authentication;
+
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
     .CreateLogger();
@@ -70,10 +72,10 @@ try
 
     builder.Services
         .AddAuthorizationBuilder()
-        .AddPolicy("ApiScopePolicy", policy =>
+        .AddPolicy(AuthorizationPolicies.ApiScope, policy =>
         {
             policy.RequireAuthenticatedUser();
-            policy.RequireClaim("scope", "ECR.Web");
+            policy.RequireClaim("scope", AuthorizationPolicies.ApiScope);
         });
 
 // Custom services

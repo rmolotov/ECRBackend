@@ -12,8 +12,6 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("UsersConnection");
 
-        // Also registers UserManagementContext itself, resolving to the same scoped instance
-        // (Identity stores and IUserManagementContext share one context and transaction).
         return services
             .AddDbContext<IUserManagementContext, UserManagementContext>(options => options
                 .UseNpgsql(connectionString));

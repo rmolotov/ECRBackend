@@ -19,9 +19,8 @@ public class GetPlayerProfileByNickNameQueryHandler(IUserManagementContext dbCon
             .AsNoTracking()
             .FirstOrDefaultAsync(p => p.NormalizedNickName == normalized, cancellationToken);
 
-        if (profile is null)
-            throw new NotFoundException(nameof(PlayerProfile), request.NickName);
-
-        return PlayerProfileResponse.FromEntity(profile);
+        return profile is null 
+            ? throw new NotFoundException(nameof(PlayerProfile), request.NickName) 
+            : PlayerProfileResponse.FromEntity(profile);
     }
 }

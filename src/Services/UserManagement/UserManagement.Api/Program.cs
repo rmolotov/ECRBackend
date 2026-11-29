@@ -29,7 +29,7 @@ try
         .AddEntityFrameworkStores<UserManagementContext>()
         .AddDefaultTokenProviders();
 
-// Auth
+    // Auth
     var identitySettings = builder.Configuration.GetIdentitySettings();
     builder.Services.AddCustomAuthentication(identitySettings);
 
@@ -81,7 +81,6 @@ try
         .UseAuthorization();
 
     app.MapControllers();
-
     app.UseDiagnosticEndpoints();
 
     app.Run();

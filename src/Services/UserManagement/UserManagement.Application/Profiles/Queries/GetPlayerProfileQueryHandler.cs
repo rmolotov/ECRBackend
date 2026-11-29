@@ -16,9 +16,8 @@ public class GetPlayerProfileQueryHandler(IUserManagementContext dbContext)
             .AsNoTracking()
             .FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
 
-        if (profile is null)
-            throw new NotFoundException(nameof(PlayerProfile), request.Id);
-
-        return PlayerProfileResponse.FromEntity(profile);
+        return profile is null 
+            ? throw new NotFoundException(nameof(PlayerProfile), request.Id) 
+            : PlayerProfileResponse.FromEntity(profile);
     }
 }

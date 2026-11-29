@@ -98,15 +98,8 @@ Networks are external, create them once:
         -f docker-compose.traefik.yml \
         up -d --build
   ```
-- Infrastructure
-  ```bash
-        docker-compose \
-        -p ecr-backend \
-        -f docker-compose.infrastructure.yml \
-        --env-file .ci/databases.env \
-        up -d --build
-  ```
-- Databases
+
+- Common Infrastructure
   ``` bash
       docker-compose \
         -p common-infrastructure \
@@ -114,6 +107,16 @@ Networks are external, create them once:
         --env-file .ci/databases.env \
         up -d --build
   ```
+
+- Identity & Reverse proxy
+  ```bash
+        docker-compose \
+        -p ecr-backend \
+        -f docker-compose.infrastructure.yml \
+        --env-file .ci/services.env \
+        up -d --build
+  ```
+
 - Services
   ``` bash      
       docker-compose \

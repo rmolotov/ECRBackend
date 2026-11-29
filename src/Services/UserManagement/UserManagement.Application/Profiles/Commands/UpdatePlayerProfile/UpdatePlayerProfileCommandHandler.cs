@@ -12,7 +12,7 @@ public class UpdatePlayerProfileCommandHandler(IUserManagementContext dbContext)
     public async Task Handle(UpdatePlayerProfileCommand request, CancellationToken cancellationToken)
     {
         var profile = await dbContext.PlayerProfiles.FirstOrDefaultAsync(
-            p => p.Id == request.UserId,
+            playerProfile => playerProfile.Id == request.UserId,
             cancellationToken);
 
         if (profile is null)
@@ -26,7 +26,9 @@ public class UpdatePlayerProfileCommandHandler(IUserManagementContext dbContext)
         }
 
         if (request.AvatarUrl is not null)
-            profile.AvatarUrl = request.AvatarUrl.Length == 0 ? null : request.AvatarUrl;
+            profile.AvatarUrl = request.AvatarUrl.Length == 0 
+                ? null 
+                : request.AvatarUrl;
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

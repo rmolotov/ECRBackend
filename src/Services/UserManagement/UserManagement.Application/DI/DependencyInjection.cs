@@ -8,12 +8,14 @@ namespace UserManagement.Application.DI;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddApplication(this IServiceCollection services) =>
-        services
+    public static IServiceCollection AddApplication(this IServiceCollection services)
+    {
+        return services
             .AddMediatR(cfg =>
                 cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()))
             .AddValidatorsFromAssembly(Assembly.GetExecutingAssembly())
             .AddTransient(
                 typeof(IPipelineBehavior<,>),
                 typeof(ValidatorBehavior<,>));
+    }
 }

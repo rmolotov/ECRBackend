@@ -87,7 +87,7 @@ public class UsersController(
             var result = await userManager.CreateAsync(user, command.Password);
             if (!result.Succeeded)
             {
-                await transaction.Rollback();
+                await transaction.Rollback(cancellationToken);
                 return result;
             }
 
@@ -104,23 +104,25 @@ public class UsersController(
         catch
         {
             // Without the request token: a cancelled request must still be rolled back.
-            await transaction.Rollback();
+            await transaction.Rollback(cancellationToken);
             throw;
         }
     }
 
-    [Authorize(Policy = AuthorizationPolicies.ApiScopePolicy)]
+    [Authorize(Policy = AuthorizationPolicies.UserScopePolicy)]
     [HttpPut]
     public async Task<IdentityResult> Update([FromBody] UpdateUserCommand command)
     {
         var targetUser = await userManager.FindByNameAsync(command.UserName);
 
         if (targetUser is null)
+        {
             return IdentityResult.Failed(
                 new IdentityError
                 {
                     Description = $"User {command.UserName} not found"
                 });
+        }
 
         targetUser.Email = command.Email ?? targetUser.Email;
 
@@ -134,11 +136,13 @@ public class UsersController(
         var targetUser = await userManager.FindByNameAsync(userName);
 
         if (targetUser is null)
+        {
             return IdentityResult.Failed(
                 new IdentityError
                 {
                     Description = $"User {userName} not found"
                 });
+        }
 
         return await userManager.DeleteAsync(targetUser);
     }
@@ -150,11 +154,13 @@ public class UsersController(
         var targetUser = await userManager.FindByNameAsync(command.UserName);
 
         if (targetUser is null)
+        {
             return IdentityResult.Failed(
                 new IdentityError
                 {
                     Description = $"User {command.UserName} not found"
                 });
+        }
 
         return await userManager.ChangePasswordAsync(
             targetUser,
@@ -170,11 +176,13 @@ public class UsersController(
         var targetUser = await userManager.FindByNameAsync(command.UserName);
 
         if (targetUser is null)
+        {
             return IdentityResult.Failed(
                 new IdentityError
                 {
                     Description = $"User {command.UserName} not found"
                 });
+        }
 
         return await userManager.AddToRolesAsync(
             targetUser,
@@ -188,11 +196,13 @@ public class UsersController(
         var targetUser = await userManager.FindByNameAsync(command.UserName);
 
         if (targetUser is null)
+        {
             return IdentityResult.Failed(
                 new IdentityError
                 {
                     Description = $"User {command.UserName} not found"
                 });
+        }
 
         return await userManager.RemoveFromRolesAsync(
             targetUser,

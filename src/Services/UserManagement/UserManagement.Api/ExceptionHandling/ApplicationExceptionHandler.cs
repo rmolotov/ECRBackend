@@ -14,23 +14,15 @@ public class ApplicationExceptionHandler(IProblemDetailsService problemDetailsSe
         Exception exception,
         CancellationToken cancellationToken)
     {
-        ProblemDetails? problem = exception switch
+        var problem = exception switch
         {
-            ValidationException validation => new ValidationProblemDetails(
-                validation.Errors
-                    .GroupBy(error => error.PropertyName)
-                    .ToDictionary(
-                        group => group.Key,
-                        group => group.Select(error => error.ErrorMessage).ToArray()))
-            {
-                Status = StatusCodes.Status400BadRequest
-            },
-            NotFoundException => Problem(StatusCodes.Status404NotFound, exception.Message),
-            ConflictException => Problem(StatusCodes.Status409Conflict, exception.Message),
-            // Unique index hit by a concurrent request (nickname).
-            DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } } =>
-                Problem(StatusCodes.Status409Conflict, "Entity already exists"),
-            _ => null
+            ValidationException validation => ValidationProblem(validation),
+            NotFoundException              => Problem(StatusCodes.Status404NotFound, exception.Message),
+            ConflictException              => Problem(StatusCodes.Status409Conflict, exception.Message),
+            DbUpdateException 
+                    { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } } 
+                                           => Problem(StatusCodes.Status409Conflict, "Entity already exists"),
+            _                              => null
         };
 
         if (problem is null)
@@ -46,9 +38,26 @@ public class ApplicationExceptionHandler(IProblemDetailsService problemDetailsSe
         });
     }
 
-    private static ProblemDetails Problem(int status, string detail) => new()
+    private static ProblemDetails Problem(int status, string detail)
     {
-        Status = status,
-        Detail = detail
-    };
+        return new ProblemDetails
+        {
+            Status = status,
+            Detail = detail
+        };
+    }
+
+    private static ValidationProblemDetails ValidationProblem(ValidationException validation)
+    {
+        var errors = validation.Errors
+            .GroupBy(error => error.PropertyName)
+            .ToDictionary(
+                group => group.Key,
+                group => group.Select(error => error.ErrorMessage).ToArray());
+        
+        return new ValidationProblemDetails(errors)
+        {
+            Status = StatusCodes.Status400BadRequest
+        };
+    }
 }
