@@ -1,6 +1,6 @@
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using UserManagement.Application.Common;
+using Shared.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 
 namespace UserManagement.Application.Users.Commands.UpdateUserRoles;
@@ -13,7 +13,7 @@ public class UpdateUserRolesCommandHandler(
     {
         var user = await usersRepository.FindByName(request.UserName, cancellationToken);
         if (user is null)
-            return IdentityResults.NotFound("User", request.UserName);
+            throw new NotFoundException("User", request.UserName);
 
         // Adding and removing are applied together or not at all.
         await using var transaction = await dbContext.BeginTransaction(cancellationToken);

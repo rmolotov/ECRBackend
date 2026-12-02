@@ -33,4 +33,9 @@
         <ProjectReference Include="..\..\..\Shared\Shared.Api\Shared.Api.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <!-- WebApplicationFactory<Program> needs the top-level (internal) Program class. -->
+        <InternalsVisibleTo Include="UserManagement.Tests" />
+    </ItemGroup>
+
 </Project>
