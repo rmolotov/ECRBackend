@@ -1,13 +1,13 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Shared.Application.Models.Common.Responses;
-using UserManagement.Application.Common;
+using Shared.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 using UserManagement.Application.Roles.Queries;
 
 namespace UserManagement.Persistence.Repositories;
 
-// RoleManager takes no cancellation token; outside GetAll it is accepted for the interface contract only.
+// RoleManager takes no cancellation token; outside GetAll and FindMissing it is accepted for the interface contract only.
 public class RoleRepository(RoleManager<IdentityRole<Guid>> roleManager) : IRoleRepository
 {
     public async Task<GetPagedResponse<IdentityRole<Guid>>> GetAll(
@@ -43,6 +43,24 @@ public class RoleRepository(RoleManager<IdentityRole<Guid>> roleManager) : IRole
         return roleManager.FindByNameAsync(roleName);
     }
 
+    public async Task<IReadOnlyList<string>> FindMissing(
+        IReadOnlyCollection<string> roleNames,
+        CancellationToken cancellationToken)
+    {
+        var normalizedNames = roleNames
+            .Select(roleManager.NormalizeKey)
+            .ToList();
+
+        var existing = await roleManager.Roles
+            .Where(role => normalizedNames.Contains(role.NormalizedName))
+            .Select(role => role.NormalizedName)
+            .ToListAsync(cancellationToken);
+
+        return roleNames
+            .Where(roleName => !existing.Contains(roleManager.NormalizeKey(roleName)))
+            .ToList();
+    }
+
     public Task<IdentityResult> Create(
         string roleName,
         CancellationToken cancellationToken)
@@ -57,7 +75,7 @@ public class RoleRepository(RoleManager<IdentityRole<Guid>> roleManager) : IRole
     {
         var role = await roleManager.FindByNameAsync(currentRoleName);
         if (role is null)
-            return IdentityResults.NotFound("Role", currentRoleName);
+            throw new NotFoundException("Role", currentRoleName);
 
         role.Name = newRoleName;
 
@@ -70,7 +88,7 @@ public class RoleRepository(RoleManager<IdentityRole<Guid>> roleManager) : IRole
     {
         var role = await roleManager.FindByNameAsync(roleName);
         if (role is null)
-            return IdentityResults.NotFound("Role", roleName);
+            throw new NotFoundException("Role", roleName);
 
         return await roleManager.DeleteAsync(role);
     }

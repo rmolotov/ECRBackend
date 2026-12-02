@@ -14,6 +14,10 @@ public interface IRoleRepository
         string roleName,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<string>> FindMissing(
+        IReadOnlyCollection<string> roleNames,
+        CancellationToken cancellationToken = default);
+
     Task<IdentityResult> Create(
         string roleName,
         CancellationToken cancellationToken = default);

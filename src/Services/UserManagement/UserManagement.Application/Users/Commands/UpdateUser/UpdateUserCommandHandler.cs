@@ -1,6 +1,6 @@
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using UserManagement.Application.Common;
+using Shared.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 
 namespace UserManagement.Application.Users.Commands.UpdateUser;
@@ -12,8 +12,9 @@ public class UpdateUserCommandHandler(IUserRepository users)
     {
         var user = await users.FindByName(request.UserName, cancellationToken);
 
-        return user is null
-            ? IdentityResults.NotFound("User", request.UserName)
-            : await users.UpdateEmail(user.Id, request.Email, cancellationToken);
+        if (user is null)
+            throw new NotFoundException("User", request.UserName);
+
+        return await users.UpdateEmail(user.Id, request.Email, cancellationToken);
     }
 }

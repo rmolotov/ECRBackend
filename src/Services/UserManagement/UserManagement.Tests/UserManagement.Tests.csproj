@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+        <RootNamespace>UserManagement.Tests</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- FluentAssertions 8.x is commercial (Xceed license); 7.x is the last Apache 2.0 line. -->
+        <PackageReference Include="FluentAssertions" Version="7.2.2" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+        <PackageReference Include="NSubstitute" Version="6.2.0" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="FluentAssertions" />
+        <Using Include="NSubstitute" />
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\UserManagement.Api\UserManagement.Api.csproj" />
+        <ProjectReference Include="..\UserManagement.Application\UserManagement.Application.csproj" />
+        <ProjectReference Include="..\UserManagement.Core\UserManagement.Core.csproj" />
+        <ProjectReference Include="..\UserManagement.Persistence\UserManagement.Persistence.csproj" />
+    </ItemGroup>
+
+</Project>

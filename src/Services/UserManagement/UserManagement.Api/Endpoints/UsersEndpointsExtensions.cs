@@ -119,7 +119,8 @@ public static class UsersEndpointsExtensions
                 .WithName("UpdateUser")
                 .WithSummary("Update user")
                 .Produces<IdentityResult>()
-                .ProducesValidationProblem();
+                .ProducesValidationProblem()
+                .ProducesProblem(StatusCodes.Status404NotFound);
 
             group
                 .MapDelete(
@@ -150,7 +151,8 @@ public static class UsersEndpointsExtensions
                 .WithName("ChangePassword")
                 .WithSummary("Change user password")
                 .Produces<IdentityResult>()
-                .ProducesValidationProblem();
+                .ProducesValidationProblem()
+                .ProducesProblem(StatusCodes.Status404NotFound);
 
             group
                 .MapPut(
@@ -165,7 +167,8 @@ public static class UsersEndpointsExtensions
                 .WithName("UpdateUserRoles")
                 .WithSummary("Add and remove user roles")
                 .Produces<IdentityResult>()
-                .ProducesValidationProblem();
+                .ProducesValidationProblem()
+                .ProducesProblem(StatusCodes.Status404NotFound);
 
             return endpoints;
         }

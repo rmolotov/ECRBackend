@@ -79,7 +79,8 @@ public static class RolesEndpointsExtensions
                 .WithName("UpdateRole")
                 .WithSummary("Rename role")
                 .Produces<IdentityResult>()
-                .ProducesValidationProblem();
+                .ProducesValidationProblem()
+                .ProducesProblem(StatusCodes.Status404NotFound);
 
             group
                 .MapDelete(
@@ -93,7 +94,8 @@ public static class RolesEndpointsExtensions
                 .WithName("RemoveRole")
                 .WithSummary("Delete role by name")
                 .Produces<IdentityResult>()
-                .ProducesValidationProblem();
+                .ProducesValidationProblem()
+                .ProducesProblem(StatusCodes.Status404NotFound);
 
             return endpoints;
         }
