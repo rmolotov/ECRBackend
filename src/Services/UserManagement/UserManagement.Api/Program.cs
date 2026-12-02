@@ -3,6 +3,7 @@ using Microsoft.IdentityModel.Logging;
 using Serilog;
 using Shared.Api.Authentication;
 using Shared.Api.Endpoints;
+using Shared.Api.Headers;
 using Shared.Api.Services.CurrentUserService;
 using UserManagement.Api.Endpoints;
 using UserManagement.Api.ExceptionHandling;
@@ -64,6 +65,7 @@ try
 
     app.Services.ApplyMigrations();
 
+    app.UseHeadersMiddleware();
     app.UseExceptionHandler();
 
     if (app.Environment.IsDevelopment())

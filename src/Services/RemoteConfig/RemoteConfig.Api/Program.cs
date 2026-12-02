@@ -10,6 +10,7 @@ using RemoteConfig.Persistence.DI;
 using Serilog;
 using Shared.Api.Authentication;
 using Shared.Api.Endpoints;
+using Shared.Api.Headers;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 using static Shared.Api.Constants.Authentication;
@@ -89,6 +90,7 @@ try
     var app = builder.Build();
 
     app
+        .UseHeadersMiddleware()
         .UseSwagger()
         .UseSwaggerUI(config =>
         {
