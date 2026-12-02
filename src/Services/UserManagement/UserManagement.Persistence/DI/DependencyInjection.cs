@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using UserManagement.Application.Interfaces;
 using UserManagement.Persistence.Database;
+using UserManagement.Persistence.Identity;
 
 namespace UserManagement.Persistence.DI;
 
@@ -14,7 +15,9 @@ public static class DependencyInjection
 
         return services
             .AddDbContext<IUserManagementContext, UserManagementContext>(options => options
-                .UseNpgsql(connectionString));
+                .UseNpgsql(connectionString))
+            .AddScoped<IUserAccountService, UserAccountService>()
+            .AddScoped<IRoleService, RoleService>();
     }
 
     public static void ApplyMigrations(this IServiceProvider serviceProvider)

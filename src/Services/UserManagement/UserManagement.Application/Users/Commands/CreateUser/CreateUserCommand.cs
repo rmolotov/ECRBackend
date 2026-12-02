@@ -1,6 +1,9 @@
+using MediatR;
+using Microsoft.AspNetCore.Identity;
+
 namespace UserManagement.Application.Users.Commands.CreateUser;
 
-public record CreateUserCommand
+public record CreateUserCommand : IRequest<IdentityResult>
 {
     public required string UserName { get; init; }
     public required string Password { get; init; }

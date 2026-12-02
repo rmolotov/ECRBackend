@@ -29,7 +29,6 @@ Web-API server for ElectricalContactResistance mobile game
   * Redis
 * Docker + docker-compose (with `wget` healthchecks)
   * images: `mcr.microsoft.com/dotnet/sdk:10.0-alpine` / `aspnet:10.0-alpine`
-* Swagger
 * OAuth 2.0, JWT
 
 ## Frameworks
@@ -73,7 +72,7 @@ Web-API server for ElectricalContactResistance mobile game
   * Core
   * Application
   * Persistence
-  * WebAPI - at `http, 5003`, health: `/HealthCheck`, Swagger UI: `/`
+  * WebAPI - at `http, 5003`, health: `/HealthCheck`
   * API version goes in the URL segment as a number: `/api/1.0/Hero` (not `v1`)
 
 # Commands:

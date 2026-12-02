@@ -1,6 +1,9 @@
+using MediatR;
+using Microsoft.AspNetCore.Identity;
+
 namespace UserManagement.Application.Users.Commands.UpdateUser;
 
-public record UpdateUserCommand
+public record UpdateUserCommand : IRequest<IdentityResult>
 {
     public required string UserName { get; init; }
 
