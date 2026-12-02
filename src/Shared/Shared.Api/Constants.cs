@@ -13,4 +13,17 @@ public static class Constants
             public const string UserScope = "ECR.Web";
         }
     }
+
+    public static class Endpoints
+    {
+        public const string DiagnosticPrefix = "/diagnostic";
+    }
+
+    public static class Headers
+    {
+        public const string RequestId = "X-Request-ID";
+        public const string ClientId = "X-Client-ID";
+
+        public const string UnknownClientId = "unknown";
+    }
 }

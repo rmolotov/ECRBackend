@@ -17,7 +17,7 @@ public static class DiagnosticEndpointsExtensions
         private void MapHealthChecks()
         {
             app.MapHealthChecks(
-                "/diagnostic/healthcheck",
+                $"{Constants.Endpoints.DiagnosticPrefix}/healthcheck",
                 new HealthCheckOptions
                 {
                     ResultStatusCodes =
