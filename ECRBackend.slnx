@@ -21,6 +21,7 @@
   </Folder>
   <Folder Name="/Shared/">
     <Project Path="src\Shared\Shared.Api\Shared.Api.csproj" Type="C#" />
+    <Project Path="src\Shared\Shared.Application\Shared.Application.csproj" Type="C#" />
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path="docs\README.md" />

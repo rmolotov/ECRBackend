@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using UserManagement.Application.Interfaces;
 using UserManagement.Core.Entities.Profiles;
 using UserManagement.Persistence.EntityTypeConfigurations;
-using UserManagement.Persistence.Identity;
+using UserManagement.Persistence.Models;
 
 namespace UserManagement.Persistence.Database;
 

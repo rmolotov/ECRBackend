@@ -2,7 +2,7 @@ using UserManagement.Core.Entities.Profiles;
 
 namespace UserManagement.Application.Profiles.Responses;
 
-public record PlayerProfileResponse
+public sealed record PlayerProfileResponse
 {
     public Guid Id { get; init; }
     public required string NickName { get; init; }

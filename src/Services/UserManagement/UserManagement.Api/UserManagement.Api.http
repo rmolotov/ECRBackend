@@ -5,16 +5,24 @@ import ../../../Infrastructure/Identity/IdentityServer/Identity.Api.http
 @user_nickname = rm
 @user_password = Password123$
 @user_role = admin
+@user_id = 00000000-0000-0000-0000-000000000000
+@page_number = 1
+@page_size = 20
 
 ###
 run #Get Token API
 ###
 run #Get Token Dev
-### 
+###
 run #Get Token Web
 
 ### GET Roles
-GET {{UserManagement}}/roles/all
+GET {{UserManagement}}/roles/all?pageNumber={{page_number}}&pageSize={{page_size}}
+Authorization: Bearer {{token_dev}}
+
+
+### Get Role
+GET {{UserManagement}}/roles?roleName={{user_role}}
 Authorization: Bearer {{token_dev}}
 
 
@@ -37,8 +45,13 @@ Content-Type: application/json
 }
 
 
+### Delete Role
+DELETE {{UserManagement}}/roles?roleName={{user_role}}
+Authorization: Bearer {{token_dev}}
+
+
 ### Get Users
-GET {{UserManagement}}/users/all
+GET {{UserManagement}}/users/all?pageNumber={{page_number}}&pageSize={{page_size}}
 Authorization: Bearer {{token_api}}
 
 
@@ -54,22 +67,15 @@ Authorization: Bearer {{token_web}}
 DELETE {{UserManagement}}/users/me
 Authorization: Bearer {{token_web}}
 
-### Reset Current User
-PUT {{UserManagement}}/users/me
-Authorization: Bearer {{token_web}}
-
 ### Create User
 POST {{UserManagement}}/users/
 Authorization: Bearer {{token_api}}
 Content-Type: application/json
 
 {
-  "user":
-  {
-    "userName": "{{user_username}}",
-     "NickName": "{{user_nickname}}"
-  },
-  "password": "{{user_password}}"
+  "userName": "{{user_username}}",
+  "password": "{{user_password}}",
+  "nickName": "{{user_nickname}}"
 }
 
 
@@ -80,27 +86,65 @@ Authorization: Bearer {{token_api}}
 
 {
   "UserName": "{{user_username}}",
-  "NickName": "test user",
-  "email": "rm@ecr.io"
+  "Email": "rm@ecr.io"
 }
 
 
+### Change User Password
+PUT {{UserManagement}}/users/changePassword
+Content-Type: application/json
+Authorization: Bearer {{token_api}}
+
+{
+  "UserName": "{{user_username}}",
+  "CurrentPassword": "{{user_password}}",
+  "NewPassword": "{{user_password}}"
+}
+
 
 ### Delete User
-DELETE {{UserManagement}}/users/{{user_username}}
+DELETE {{UserManagement}}/users/{{user_id}}
 Authorization: Bearer {{token_dev}}
 
 
 ### Update User Roles
-PUT {{UserManagement}}/users/addRoles
+PUT {{UserManagement}}/users/roles
 Authorization: Bearer {{token_dev}}
 Content-Type: application/json
 
 {
   "UserName": "{{user_username}}",
-  "RolesNames": [
-    "{{user_role}}",
+  "RolesToAdd": [
+    "{{user_role}}"
+  ],
+  "RolesToRemove": [
     "user"
   ]
 }
+
+
+### Get Current Profile
+GET {{UserManagement}}/users/me/profile
+Authorization: Bearer {{token_web}}
+
+
+### Update Current Profile
+PUT {{UserManagement}}/users/me/profile
+Authorization: Bearer {{token_web}}
+Content-Type: application/json
+
+{
+  "nickName": "{{user_nickname}}",
+  "avatarUrl": ""
+}
+
+
+### Get Profile By Id
+GET {{UserManagement}}/users/{{user_id}}/profile
+Authorization: Bearer {{token_web}}
+
+
+### Get Profile By NickName
+GET {{UserManagement}}/users/profile?nickName={{user_nickname}}
+Authorization: Bearer {{token_web}}
 

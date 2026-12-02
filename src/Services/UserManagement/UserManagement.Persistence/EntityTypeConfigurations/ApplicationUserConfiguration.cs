@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using UserManagement.Core.Entities.Profiles;
-using UserManagement.Persistence.Identity;
+using UserManagement.Persistence.Models;
 
 namespace UserManagement.Persistence.EntityTypeConfigurations;
 

@@ -1,6 +1,6 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using UserManagement.Application.Common.Exceptions;
+using Shared.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 using UserManagement.Application.Profiles.Responses;
 using UserManagement.Core.Entities.Profiles;

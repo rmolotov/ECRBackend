@@ -1,6 +1,6 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using UserManagement.Application.Common.Exceptions;
+using Shared.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 using UserManagement.Core.Entities.Profiles;
 
@@ -20,13 +20,14 @@ public class CreatePlayerProfileCommandHandler(IUserManagementContext dbContext)
 
         await dbContext.EnsureNickNameIsFree(request.NickName, request.UserId, cancellationToken);
 
-        dbContext.PlayerProfiles.Add(new PlayerProfile
-        {
-            Id = request.UserId,
-            NickName = request.NickName,
-            NormalizedNickName = PlayerProfileRules.NormalizeNickName(request.NickName),
-            CreatedAt = DateTime.UtcNow
-        });
+        dbContext.PlayerProfiles.Add(
+            new PlayerProfile
+            {
+                Id = request.UserId,
+                NickName = request.NickName,
+                NormalizedNickName = PlayerProfileRules.NormalizeNickName(request.NickName),
+                CreatedAt = DateTime.UtcNow
+            });
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

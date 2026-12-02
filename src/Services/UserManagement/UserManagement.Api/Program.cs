@@ -4,11 +4,12 @@ using Serilog;
 using Shared.Api.Authentication;
 using Shared.Api.Endpoints;
 using Shared.Api.Services.CurrentUserService;
+using UserManagement.Api.Endpoints;
 using UserManagement.Api.ExceptionHandling;
 using UserManagement.Application.DI;
 using UserManagement.Persistence.Database;
 using UserManagement.Persistence.DI;
-using UserManagement.Persistence.Identity;
+using UserManagement.Persistence.Models;
 
 using static Shared.Api.Constants.Authentication;
 
@@ -47,17 +48,15 @@ try
         });
 
     builder.Services
-        .AddEndpointsApiExplorer()
-        .AddSwaggerGen()
-        .AddControllers();
-
-    builder.Services
         .AddHttpContextAccessor()
         .AddScoped<ICurrentUserService, CurrentUserService>();
 
     builder.Services
         .AddProblemDetails()
         .AddExceptionHandler<ApplicationExceptionHandler>();
+
+    // Binding failures (bad query string, malformed JSON) go through ApplicationExceptionHandler as 400 problem details.
+    builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
 
     builder.Services.AddHealthChecks();
 
@@ -68,19 +67,14 @@ try
     app.UseExceptionHandler();
 
     if (app.Environment.IsDevelopment())
-    {
-        app.UseSwagger();
-        app.UseSwaggerUI();
-
         IdentityModelEventSource.ShowPII = true;
-    }
 
     app
         .UseRouting()
         .UseAuthentication()
         .UseAuthorization();
 
-    app.MapControllers();
+    app.MapEndpoints();
     app.UseDiagnosticEndpoints();
 
     app.Run();
