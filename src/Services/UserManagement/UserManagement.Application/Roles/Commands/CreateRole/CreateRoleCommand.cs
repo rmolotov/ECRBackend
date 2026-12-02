@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace UserManagement.Application.Roles.Commands.CreateRole;
 
-public record CreateRoleCommand(string RoleName) : IRequest<IdentityResult>
+public sealed record CreateRoleCommand : IRequest<IdentityResult>
 {
+    public required string RoleName { get; init; }
 }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace UserManagement.Application.Roles.Queries;
 
-public record GetRoleQuery(string? RoleName) : IRequest<IdentityRole<Guid>>
+public sealed record GetRoleQuery : IRequest<IdentityRole<Guid>>
 {
+    public string? RoleName { get; init; }
 }

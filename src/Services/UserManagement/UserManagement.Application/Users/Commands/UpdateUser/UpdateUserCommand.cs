@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace UserManagement.Application.Users.Commands.UpdateUser;
 
-public record UpdateUserCommand : IRequest<IdentityResult>
+public sealed record UpdateUserCommand : IRequest<IdentityResult>
 {
     public required string UserName { get; init; }
 

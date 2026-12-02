@@ -103,33 +103,22 @@ Authorization: Bearer {{token_api}}
 
 
 ### Delete User
-DELETE {{UserManagement}}/users?userName={{user_username}}
+DELETE {{UserManagement}}/users/{{user_id}}
 Authorization: Bearer {{token_dev}}
 
 
 ### Update User Roles
-PUT {{UserManagement}}/users/addRoles
+PUT {{UserManagement}}/users/roles
 Authorization: Bearer {{token_dev}}
 Content-Type: application/json
 
 {
   "UserName": "{{user_username}}",
-  "RolesNames": [
-    "{{user_role}}",
-    "user"
-  ]
-}
-
-
-### Remove User Roles
-PUT {{UserManagement}}/users/removeRoles
-Authorization: Bearer {{token_dev}}
-Content-Type: application/json
-
-{
-  "UserName": "{{user_username}}",
-  "RolesNames": [
+  "RolesToAdd": [
     "{{user_role}}"
+  ],
+  "RolesToRemove": [
+    "user"
   ]
 }
 

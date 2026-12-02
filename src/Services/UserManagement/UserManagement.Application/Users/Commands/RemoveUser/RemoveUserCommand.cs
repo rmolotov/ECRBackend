@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace UserManagement.Application.Users.Commands.RemoveUser;
 
-public record RemoveUserCommand(string? UserName) : IRequest<IdentityResult>
+public sealed record RemoveUserCommand : IRequest<IdentityResult>
 {
+    public Guid Id { get; init; }
 }

@@ -1,19 +1,14 @@
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using UserManagement.Application.Common;
+using UserManagement.Application.Interfaces;
 
 namespace UserManagement.Application.Roles.Commands.RemoveRole;
 
-public class RemoveRoleCommandHandler(RoleManager<IdentityRole<Guid>> roleManager)
+public class RemoveRoleCommandHandler(IRoleRepository rolesRepository)
     : IRequestHandler<RemoveRoleCommand, IdentityResult>
 {
-    public async Task<IdentityResult> Handle(RemoveRoleCommand request, CancellationToken cancellationToken)
+    public Task<IdentityResult> Handle(RemoveRoleCommand request, CancellationToken cancellationToken)
     {
-        var roleName = request.RoleName!;
-        var role = await roleManager.FindByNameAsync(roleName);
-
-        return role is null
-            ? IdentityResults.NotFound("Role", roleName)
-            : await roleManager.DeleteAsync(role);
+        return rolesRepository.Delete(request.RoleName!, cancellationToken);
     }
 }

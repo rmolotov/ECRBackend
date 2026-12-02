@@ -8,6 +8,8 @@ using System.Reflection;
 using System.Text;
 using IdentityServer;
 using IdentityServer.Configuration;
+using IdentityServer.Data;
+using IdentityServer.Models;
 using IdentityServer.Services.CorsPolicy;
 using IdentityServer4.EntityFramework.DbContexts;
 using IdentityServer4.EntityFramework.Mappers;
@@ -25,8 +27,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
-using UserManagement.Persistence.Identity;
-using UserManagement.Persistence.Database;
 
 namespace Identity
 {
@@ -51,11 +51,11 @@ namespace Identity
             
             var migrationsAssembly = typeof(Startup).GetTypeInfo().Assembly.GetName().Name;
 
-            services.AddDbContext<UserManagementContext>(options =>
+            services.AddDbContext<UsersContext>(options =>
                 options.UseNpgsql(Configuration.GetConnectionString("UsersConnection")));
 
             services.AddIdentity<ApplicationUser, IdentityRole<Guid>>()
-                .AddEntityFrameworkStores<UserManagementContext>()
+                .AddEntityFrameworkStores<UsersContext>()
                 .AddDefaultTokenProviders();
 
             services

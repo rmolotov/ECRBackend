@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
-using UserManagement.Application.Common.Exceptions;
+using Shared.Application.Exceptions;
 
 namespace UserManagement.Api.ExceptionHandling;
 

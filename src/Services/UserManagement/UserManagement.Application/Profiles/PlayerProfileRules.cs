@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
-using UserManagement.Application.Common.Exceptions;
+using Shared.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 
 namespace UserManagement.Application.Profiles;

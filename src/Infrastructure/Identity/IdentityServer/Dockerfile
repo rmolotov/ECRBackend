@@ -8,14 +8,10 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["src/Infrastructure/Identity/IdentityServer/IdentityServer.csproj", "Infrastructure/Identity/IdentityServer/"]
-COPY ["src/Shared/Shared.Application/Shared.Application.csproj", "Shared/Shared.Application/"]
-COPY ["src/Services/UserManagement/UserManagement.Core/UserManagement.Core.csproj", "Services/UserManagement/UserManagement.Core/"]
-COPY ["src/Services/UserManagement/UserManagement.Application/UserManagement.Application.csproj", "Services/UserManagement/UserManagement.Application/"]
-COPY ["src/Services/UserManagement/UserManagement.Persistence/UserManagement.Persistence.csproj", "Services/UserManagement/UserManagement.Persistence/"]
 
 RUN dotnet restore "Infrastructure/Identity/IdentityServer/IdentityServer.csproj" \
     /clp:ErrorsOnly
-COPY src/ .
+COPY src/Infrastructure/Identity/IdentityServer/ Infrastructure/Identity/IdentityServer/
 WORKDIR "/src/Infrastructure/Identity/IdentityServer"
 RUN dotnet build "./IdentityServer.csproj"  \
     -c $BUILD_CONFIGURATION  \

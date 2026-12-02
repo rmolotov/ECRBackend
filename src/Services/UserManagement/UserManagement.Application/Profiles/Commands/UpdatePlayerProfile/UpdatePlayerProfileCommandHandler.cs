@@ -1,6 +1,6 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using UserManagement.Application.Common.Exceptions;
+using Shared.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 using UserManagement.Core.Entities.Profiles;
 
@@ -26,9 +26,11 @@ public class UpdatePlayerProfileCommandHandler(IUserManagementContext dbContext)
         }
 
         if (request.AvatarUrl is not null)
+        {
             profile.AvatarUrl = request.AvatarUrl.Length == 0 
                 ? null 
                 : request.AvatarUrl;
+        }
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

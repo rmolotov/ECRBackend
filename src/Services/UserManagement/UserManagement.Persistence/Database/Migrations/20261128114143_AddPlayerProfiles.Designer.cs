@@ -185,7 +185,7 @@ namespace UserManagement.Persistence.Database.Migrations
                     b.ToTable("PlayerProfiles");
                 });
 
-            modelBuilder.Entity("UserManagement.Persistence.Identity.ApplicationUser", b =>
+            modelBuilder.Entity("UserManagement.Persistence.Models.ApplicationUser", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -261,7 +261,7 @@ namespace UserManagement.Persistence.Database.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
-                    b.HasOne("UserManagement.Persistence.Identity.ApplicationUser", null)
+                    b.HasOne("UserManagement.Persistence.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -270,7 +270,7 @@ namespace UserManagement.Persistence.Database.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
                 {
-                    b.HasOne("UserManagement.Persistence.Identity.ApplicationUser", null)
+                    b.HasOne("UserManagement.Persistence.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -285,7 +285,7 @@ namespace UserManagement.Persistence.Database.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("UserManagement.Persistence.Identity.ApplicationUser", null)
+                    b.HasOne("UserManagement.Persistence.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -294,7 +294,7 @@ namespace UserManagement.Persistence.Database.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
                 {
-                    b.HasOne("UserManagement.Persistence.Identity.ApplicationUser", null)
+                    b.HasOne("UserManagement.Persistence.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -303,7 +303,7 @@ namespace UserManagement.Persistence.Database.Migrations
 
             modelBuilder.Entity("UserManagement.Core.Entities.Profiles.PlayerProfile", b =>
                 {
-                    b.HasOne("UserManagement.Persistence.Identity.ApplicationUser", null)
+                    b.HasOne("UserManagement.Persistence.Models.ApplicationUser", null)
                         .WithOne()
                         .HasForeignKey("UserManagement.Core.Entities.Profiles.PlayerProfile", "Id")
                         .OnDelete(DeleteBehavior.Cascade)

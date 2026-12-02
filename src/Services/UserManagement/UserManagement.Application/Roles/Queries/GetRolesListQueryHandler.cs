@@ -5,13 +5,13 @@ using UserManagement.Application.Interfaces;
 
 namespace UserManagement.Application.Roles.Queries;
 
-public class GetRolesListQueryHandler(IRoleService roles)
+public class GetRolesListQueryHandler(IRoleRepository rolesRepository)
     : IRequestHandler<GetRolesListQuery, GetPagedResponse<IdentityRole<Guid>>>
 {
     public Task<GetPagedResponse<IdentityRole<Guid>>> Handle(
         GetRolesListQuery request,
         CancellationToken cancellationToken)
     {
-        return roles.GetAll(request, cancellationToken);
+        return rolesRepository.GetAll(request, cancellationToken);
     }
 }

@@ -1,15 +1,16 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using UserManagement.Application.Common.Exceptions;
+using Shared.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 using Shared.Application.Models.Common.Responses;
 using UserManagement.Application.Users.Queries;
 using UserManagement.Application.Users.Responses;
+using UserManagement.Persistence.Models;
 
-namespace UserManagement.Persistence.Identity;
+namespace UserManagement.Persistence.Repositories;
 
 // UserManager lookups and updates take no cancellation token; there it is accepted for the interface contract only.
-public class UserAccountService(UserManager<ApplicationUser> userManager) : IUserAccountService
+public class UserRepository(UserManager<ApplicationUser> userManager) : IUserRepository
 {
     public async Task<GetPagedResponse<UserResponse>> GetAll(
         GetUsersListQuery query,
@@ -55,7 +56,9 @@ public class UserAccountService(UserManager<ApplicationUser> userManager) : IUse
     {
         var user = await userManager.FindByIdAsync(id.ToString());
 
-        return user is null ? null : ToResponse(user);
+        return user is null 
+            ? null 
+            : ToResponse(user);
     }
 
     public async Task<(IdentityResult Result, Guid UserId)> Create(
@@ -90,34 +93,47 @@ public class UserAccountService(UserManager<ApplicationUser> userManager) : IUse
         Guid id,
         string currentPassword,
         string newPassword,
-        CancellationToken cancellationToken = default) =>
-        await userManager.ChangePasswordAsync(await GetUser(id), currentPassword, newPassword);
+        CancellationToken cancellationToken = default)
+    {
+        return await userManager.ChangePasswordAsync(await GetUser(id), currentPassword, newPassword);
+    }
 
     public async Task<IdentityResult> AddToRoles(
         Guid id,
         IEnumerable<string> roleNames,
-        CancellationToken cancellationToken = default) =>
-        await userManager.AddToRolesAsync(await GetUser(id), roleNames);
+        CancellationToken cancellationToken = default)
+    {
+        return await userManager.AddToRolesAsync(await GetUser(id), roleNames);
+    }
 
     public async Task<IdentityResult> RemoveFromRoles(
         Guid id,
         IEnumerable<string> roleNames,
-        CancellationToken cancellationToken = default) =>
-        await userManager.RemoveFromRolesAsync(await GetUser(id), roleNames);
+        CancellationToken cancellationToken = default)
+    {
+        return await userManager.RemoveFromRolesAsync(await GetUser(id), roleNames);
+    }
 
-    public async Task<IdentityResult> Delete(Guid id, CancellationToken cancellationToken = default) =>
-        await userManager.DeleteAsync(await GetUser(id));
+    public async Task<IdentityResult> Delete(Guid id, CancellationToken cancellationToken = default)
+    {
+        return await userManager.DeleteAsync(await GetUser(id));
+    }
 
     // Callers look the user up first, so this is served from the change tracker without a second query.
-    private async Task<ApplicationUser> GetUser(Guid id) =>
-        await userManager.FindByIdAsync(id.ToString())
-        ?? throw new NotFoundException("User", id);
-
-    private static UserResponse ToResponse(ApplicationUser user) => new()
+    private async Task<ApplicationUser> GetUser(Guid id)
     {
-        Id = user.Id,
-        UserName = user.UserName,
-        Email = user.Email,
-        EmailConfirmed = user.EmailConfirmed
-    };
+        return await userManager.FindByIdAsync(id.ToString())
+               ?? throw new NotFoundException("User", id);
+    }
+
+    private static UserResponse ToResponse(ApplicationUser user)
+    {
+        return new UserResponse
+        {
+            Id = user.Id,
+            UserName = user.UserName,
+            Email = user.Email,
+            EmailConfirmed = user.EmailConfirmed
+        };
+    }
 }

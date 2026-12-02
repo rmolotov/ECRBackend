@@ -3,6 +3,7 @@ using UserManagement.Application.Users.Responses;
 
 namespace UserManagement.Application.Users.Queries;
 
-public record GetUserByIdQuery(Guid Id) : IRequest<UserResponse>
+public sealed record GetUserByIdQuery : IRequest<UserResponse>
 {
+    public Guid Id { get; init; }
 }

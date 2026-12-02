@@ -5,11 +5,11 @@ using UserManagement.Application.Users.Responses;
 
 namespace UserManagement.Application.Users.Queries;
 
-public class GetUsersListQueryHandler(IUserAccountService userAccounts)
+public class GetUsersListQueryHandler(IUserRepository users)
     : IRequestHandler<GetUsersListQuery, GetPagedResponse<UserResponse>>
 {
     public Task<GetPagedResponse<UserResponse>> Handle(GetUsersListQuery request, CancellationToken cancellationToken)
     {
-        return userAccounts.GetAll(request, cancellationToken);
+        return users.GetAll(request, cancellationToken);
     }
 }

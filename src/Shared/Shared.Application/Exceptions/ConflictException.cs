@@ -1,4 +1,4 @@
-namespace UserManagement.Application.Common.Exceptions;
+namespace Shared.Application.Exceptions;
 
 public class ConflictException(string message) 
     : Exception(message);

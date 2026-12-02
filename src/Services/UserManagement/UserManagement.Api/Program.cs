@@ -9,7 +9,7 @@ using UserManagement.Api.ExceptionHandling;
 using UserManagement.Application.DI;
 using UserManagement.Persistence.Database;
 using UserManagement.Persistence.DI;
-using UserManagement.Persistence.Identity;
+using UserManagement.Persistence.Models;
 
 using static Shared.Api.Constants.Authentication;
 

@@ -1,6 +1,6 @@
 namespace UserManagement.Application.Users.Responses;
 
-public record UserResponse
+public sealed record UserResponse
 {
     public Guid Id { get; init; }
     

@@ -1,20 +1,14 @@
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using UserManagement.Application.Common;
+using UserManagement.Application.Interfaces;
 
 namespace UserManagement.Application.Roles.Commands.UpdateRole;
 
-public class UpdateRoleCommandHandler(RoleManager<IdentityRole<Guid>> roleManager)
+public class UpdateRoleCommandHandler(IRoleRepository rolesRepository)
     : IRequestHandler<UpdateRoleCommand, IdentityResult>
 {
-    public async Task<IdentityResult> Handle(UpdateRoleCommand request, CancellationToken cancellationToken)
+    public Task<IdentityResult> Handle(UpdateRoleCommand request, CancellationToken cancellationToken)
     {
-        var role = await roleManager.FindByNameAsync(request.CurrentRoleName);
-        if (role is null)
-            return IdentityResults.NotFound("Role", request.CurrentRoleName);
-
-        role.Name = request.NewRoleName;
-
-        return await roleManager.UpdateAsync(role);
+        return rolesRepository.Rename(request.CurrentRoleName, request.NewRoleName, cancellationToken);
     }
 }

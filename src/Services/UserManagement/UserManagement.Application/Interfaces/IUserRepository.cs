@@ -5,8 +5,8 @@ using UserManagement.Application.Users.Responses;
 
 namespace UserManagement.Application.Interfaces;
 
-// Identity accounts live in Persistence (ApplicationUser), so Application works with them through this service.
-public interface IUserAccountService
+// Identity accounts live in Persistence (ApplicationUser), so Application works with them through this repository.
+public interface IUserRepository
 {
     Task<GetPagedResponse<UserResponse>> GetAll(
         GetUsersListQuery query,
@@ -20,19 +20,29 @@ public interface IUserAccountService
         string? email,
         string password,
         CancellationToken cancellationToken = default);
-    Task<IdentityResult> UpdateEmail(Guid id, string? email, CancellationToken cancellationToken = default);
+    
+    Task<IdentityResult> UpdateEmail(
+        Guid id, 
+        string? email, 
+        CancellationToken cancellationToken = default);
+    
     Task<IdentityResult> ChangePassword(
         Guid id,
         string currentPassword,
         string newPassword,
         CancellationToken cancellationToken = default);
+    
     Task<IdentityResult> AddToRoles(
         Guid id,
         IEnumerable<string> roleNames,
         CancellationToken cancellationToken = default);
+    
     Task<IdentityResult> RemoveFromRoles(
         Guid id,
         IEnumerable<string> roleNames,
         CancellationToken cancellationToken = default);
-    Task<IdentityResult> Delete(Guid id, CancellationToken cancellationToken = default);
+    
+    Task<IdentityResult> Delete(
+        Guid id,
+        CancellationToken cancellationToken = default);
 }

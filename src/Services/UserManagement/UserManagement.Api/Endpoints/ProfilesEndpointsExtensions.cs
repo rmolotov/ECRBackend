@@ -29,7 +29,7 @@ public static class ProfilesEndpointsExtensions
                         ISender sender,
                         CancellationToken cancellationToken) =>
                     {
-                        return sender.Send(new GetPlayerProfileQuery(currentUserService.UserId), cancellationToken);
+                        return sender.Send(new GetPlayerProfileQuery { Id = currentUserService.UserId }, cancellationToken);
                     })
                 .WithName("GetCurrentProfile")
                 .WithSummary("Get current player profile")
@@ -63,7 +63,7 @@ public static class ProfilesEndpointsExtensions
                         ISender sender,
                         CancellationToken cancellationToken) =>
                     {
-                        return sender.Send(new GetPlayerProfileQuery(id), cancellationToken);
+                        return sender.Send(new GetPlayerProfileQuery { Id = id }, cancellationToken);
                     })
                 .WithName("GetProfile")
                 .WithSummary("Get player profile by user id")

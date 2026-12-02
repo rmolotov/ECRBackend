@@ -3,7 +3,7 @@ using MediatR;
 
 namespace UserManagement.Application.Profiles.Commands.UpdatePlayerProfile;
 
-public record UpdatePlayerProfileCommand : IRequest
+public sealed record UpdatePlayerProfileCommand : IRequest
 {
     // Taken from the access token, never from the request body.
     [JsonIgnore]

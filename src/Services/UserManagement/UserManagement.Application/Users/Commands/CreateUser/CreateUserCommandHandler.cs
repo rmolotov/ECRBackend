@@ -7,7 +7,7 @@ using UserManagement.Application.Profiles.Commands.CreatePlayerProfile;
 namespace UserManagement.Application.Users.Commands.CreateUser;
 
 public class CreateUserCommandHandler(
-    IUserAccountService userAccounts,
+    IUserRepository usersRepository,
     IUserManagementContext dbContext,
     ISender sender) : IRequestHandler<CreateUserCommand, IdentityResult>
 {
@@ -18,7 +18,7 @@ public class CreateUserCommandHandler(
 
         try
         {
-            var (result, userId) = await userAccounts.Create(
+            var (result, userId) = await usersRepository.Create(
                 request.UserName,
                 request.Email,
                 request.Password,

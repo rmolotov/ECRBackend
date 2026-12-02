@@ -60,7 +60,7 @@ public static class RolesEndpointsExtensions
                         ISender sender,
                         CancellationToken cancellationToken) =>
                     {
-                        return sender.Send(new CreateRoleCommand(roleName), cancellationToken);
+                        return sender.Send(new CreateRoleCommand { RoleName = roleName }, cancellationToken);
                     })
                 .WithName("CreateRole")
                 .WithSummary("Create role")

@@ -4,13 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 using Shared.Api.Endpoints;
 using Shared.Api.Services.CurrentUserService;
 using Shared.Application.Models.Common.Responses;
-using UserManagement.Application.Users.Commands.AddUserRoles;
 using UserManagement.Application.Users.Commands.CreateUser;
 using UserManagement.Application.Users.Commands.RemoveUser;
-using UserManagement.Application.Users.Commands.RemoveUserById;
-using UserManagement.Application.Users.Commands.RemoveUserRoles;
 using UserManagement.Application.Users.Commands.UpdatePassword;
 using UserManagement.Application.Users.Commands.UpdateUser;
+using UserManagement.Application.Users.Commands.UpdateUserRoles;
 using UserManagement.Application.Users.Queries;
 using UserManagement.Application.Users.Responses;
 
@@ -52,7 +50,7 @@ public static class UsersEndpointsExtensions
                         ISender sender,
                         CancellationToken cancellationToken) =>
                     {
-                        return sender.Send(new GetUserByIdQuery(currentUserService.UserId), cancellationToken);
+                        return sender.Send(new GetUserByIdQuery { Id = currentUserService.UserId }, cancellationToken);
                     })
                 .RequireAuthorization(AuthorizationPolicies.UserScopePolicy)
                 .WithName("GetCurrentUser")
@@ -68,7 +66,7 @@ public static class UsersEndpointsExtensions
                         ISender sender,
                         CancellationToken cancellationToken) =>
                     {
-                        return sender.Send(new RemoveUserByIdCommand(currentUserService.UserId), cancellationToken);
+                        return sender.Send(new RemoveUserCommand { Id = currentUserService.UserId }, cancellationToken);
                     })
                 .RequireAuthorization(AuthorizationPolicies.UserScopePolicy)
                 .WithName("RemoveCurrentUser")
@@ -125,18 +123,19 @@ public static class UsersEndpointsExtensions
 
             group
                 .MapDelete(
-                    pattern: "",
-                    handler: ([AsParameters] RemoveUserCommand command,
+                    pattern: "{id:guid}",
+                    handler: (Guid id,
                         ISender sender,
                         CancellationToken cancellationToken) =>
                     {
-                        return sender.Send(command, cancellationToken);
+                        return sender.Send(new RemoveUserCommand { Id = id }, cancellationToken);
                     })
                 .RequireAuthorization(AuthorizationPolicies.ApiScopePolicy)
                 .WithName("RemoveUser")
-                .WithSummary("Delete user by name")
+                .WithSummary("Delete user by id")
                 .Produces<IdentityResult>()
-                .ProducesValidationProblem();
+                .ProducesValidationProblem()
+                .ProducesProblem(StatusCodes.Status404NotFound);
 
             group
                 .MapPut(
@@ -155,31 +154,16 @@ public static class UsersEndpointsExtensions
 
             group
                 .MapPut(
-                    pattern: "addRoles",
-                    handler: ([FromBody] AddUserRolesCommand command,
+                    pattern: "roles",
+                    handler: ([FromBody] UpdateUserRolesCommand command,
                         ISender sender,
                         CancellationToken cancellationToken) =>
                     {
                         return sender.Send(command, cancellationToken);
                     })
                 .RequireAuthorization(AuthorizationPolicies.ApiScopePolicy)
-                .WithName("AddRoles")
-                .WithSummary("Add roles to user")
-                .Produces<IdentityResult>()
-                .ProducesValidationProblem();
-
-            group
-                .MapPut(
-                    pattern: "removeRoles",
-                    handler: ([FromBody] RemoveUserRolesCommand command,
-                        ISender sender,
-                        CancellationToken cancellationToken) =>
-                    {
-                        return sender.Send(command, cancellationToken);
-                    })
-                .RequireAuthorization(AuthorizationPolicies.ApiScopePolicy)
-                .WithName("RemoveRoles")
-                .WithSummary("Remove roles from user")
+                .WithName("UpdateUserRoles")
+                .WithSummary("Add and remove user roles")
                 .Produces<IdentityResult>()
                 .ProducesValidationProblem();
 
